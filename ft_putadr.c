@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putadr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gfattori <gfattori@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:17:08 by gfattori          #+#    #+#             */
-/*   Updated: 2026/12/05 11:17:10 by gfattori         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:42:06 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_pointercounter(void *p)
+static int ft_pointercounter(void *p)
 {
-	unsigned long	adr;
-	int				counter;
+	unsigned long adr;
+	int counter;
 
 	counter = 3;
 	adr = (unsigned long)p;
@@ -27,9 +27,9 @@ static int	ft_pointercounter(void *p)
 	return (counter);
 }
 
-void	ft_putadr_printer(unsigned long adr)
+static void ft_putadr_printer(unsigned long adr)
 {
-	char	*digits;
+	char *digits;
 
 	digits = "0123456789abcdef";
 	if (adr < 16)
@@ -43,9 +43,9 @@ void	ft_putadr_printer(unsigned long adr)
 	}
 }
 
-int	ft_putadr(void *p)
+int ft_putadr(void *p)
 {
-	unsigned long	adr;
+	unsigned long adr;
 
 	adr = (unsigned long)p;
 	if (!p)
