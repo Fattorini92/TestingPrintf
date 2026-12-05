@@ -12,14 +12,48 @@
 
 #include "ft_printf.h"
 
+static int	ft_pointercounter(void *p)
+{
+	unsigned long	adr;
+	int				counter;
+
+	counter = 3;
+	adr = (unsigned long)p;
+	while (adr / 16 != 0)
+	{
+		counter++;
+		adr = adr / 16;
+	}
+	return (counter);
+}
+
+void	ft_putadr_printer(unsigned long adr)
+{
+	char	*digits;
+
+	digits = "0123456789abcdef";
+	if (adr < 16)
+	{
+		ft_putchar(digits[adr]);
+	}
+	else if (adr >= 16)
+	{
+		ft_putadr_printer(adr / 16);
+		ft_putadr_printer(adr % 16);
+	}
+}
+
 int	ft_putadr(void *p)
 {
-	unsigned char *string;
-	string = p;
-	if (p == NULL)
+	unsigned long	adr;
+
+	adr = (unsigned long)p;
+	if (!p)
+	{
 		write(1, "(nil)", 5);
-	else
-		write(1, "0x", 2);
-	ft_putunsigned(*string, 16);
-	return (1);
+		return (5);
+	}
+	write(1, "0x", 2);
+	ft_putadr_printer(adr);
+	return (ft_pointercounter(p));
 }

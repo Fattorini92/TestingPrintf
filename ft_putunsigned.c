@@ -12,21 +12,36 @@
 
 #include "ft_printf.h"
 
-int ft_putunsigned(int c, unsigned int base)
+static int	ft_unsignedcounter(int c, unsigned int base)
 {
-	unsigned int a;
-	a = (unsigned int)c;
-	char	*digits;
-	digits = "0123456789abcdef";
+	unsigned int	d;
+	int				counter;
 
+	counter = 1;
+	d = (unsigned int)c;
+	while ((d / base != 0))
+	{
+		counter++;
+		d = d / base;
+	}
+	return (counter);
+}
+
+int	ft_putunsigned(int c, unsigned int base)
+{
+	unsigned int	a;
+	char			*digits;
+
+	a = (unsigned int)c;
+	digits = "0123456789abcdef";
 	if (a < base)
 	{
 		ft_putchar(digits[a]);
 	}
 	else if (a >= base)
 	{
-		ft_putnbr(a / base, base);
-		ft_putnbr(a % base, base);
+		ft_putunsigned(a / base, base);
+		ft_putunsigned(a % base, base);
 	}
-    return (1);
+	return (ft_unsignedcounter(c, base));
 }

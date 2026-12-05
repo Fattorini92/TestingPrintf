@@ -2,7 +2,7 @@ NAME = libftprintf.a
 
 CC = cc -Wall -Wextra -Werror
 
-SRC = ft_printf.c ft_formatprinter.c ft_putchar.c\
+SRC = ft_printf.c ft_putchar.c\
 ft_putstr.c ft_strlen.c ft_putadr.c ft_putnbr.c\
 ft_putunsigned.c ft_putunsignedmay.c
 
@@ -18,19 +18,16 @@ $(NAME): $(OBJ)
 %.o: %.c ft_printf.h
 	$(CC) -c $< -o $@
 
-watch:
-	ls -la
-
 test: $(NAME)
 	$(CC) main.c libftprintf.a -o test_printf
 	./test_printf
-	make clean
+	make tclean
 
 norminettechecker:
-	c_formatter_42 *.c
 	c_formatter_42 *.h
-	norminette *.c
+	c_formatter_42 *.c
 	norminette *.h
+	norminette *.c
 
 vtest: $(NAME)
 	$(CC) main.c libftprintf.a -o test_printf

@@ -12,6 +12,23 @@
 
 #include "ft_printf.h"
 
+static int	ft_nbrcounter(int c, int base)
+{
+	int copy;
+	int	counter;
+
+	copy = c;
+	counter = 1;
+	if (c < 0)
+		counter++;
+	while (copy / base != 0)
+	{
+		counter++;
+		copy = copy / base;
+	}
+	return (counter);
+}
+
 int	ft_putnbr(int c, int base)
 {
 	char	*digits;
@@ -20,7 +37,7 @@ int	ft_putnbr(int c, int base)
 	if (c == INT_MIN)
 	{
 		write(1, "-2147483648", 11);
-		return (1);
+		return (11);
 	}
 	if (c < 0)
 	{
@@ -36,5 +53,5 @@ int	ft_putnbr(int c, int base)
 		ft_putnbr(c / base, base);
 		ft_putnbr(c % base, base);
 	}
-	return (1);
+	return (ft_nbrcounter(c, base));
 }
