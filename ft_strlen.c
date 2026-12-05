@@ -1,10 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gfattori <gfattori@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 11:06:27 by gfattori          #+#    #+#             */
+/*   Updated: 2026/12/05 11:06:29 by gfattori         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
-size_t ft_strlen(char *string)
+size_t	ft_strlen(char *string)
 {
-    size_t i;
-    i = 0;
-    while (string[i])
-        i++;
-    return (i);
+	size_t	i;
+
+	i = 0;
+	while (string[i])
+		i++;
+	return (i);
 }
