@@ -16,10 +16,10 @@ int	ft_putstr(char *string)
 {
 	size_t	i;
 
-	if(string == NULL)
+	if (string == NULL)
 	{
 		write(1, "(null)", 6);
-		return(6);
+		return (6);
 	}
 	i = 0;
 	while (i < ft_strlen(string))

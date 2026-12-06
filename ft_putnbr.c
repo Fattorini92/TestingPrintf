@@ -14,7 +14,7 @@
 
 static int	ft_nbrcounter(int c, int base)
 {
-	int copy;
+	int	copy;
 	int	counter;
 
 	copy = c;

@@ -18,28 +18,12 @@ $(NAME): $(OBJ)
 %.o: %.c ft_printf.h
 	$(CC) -c $< -o $@
 
-test: $(NAME)
-	$(CC) main.c libftprintf.a -o test_printf
-	./test_printf
-	make tclean
-
-norminettechecker:
-	c_formatter_42 *.h
-	c_formatter_42 *.c
-	norminette *.h
-	norminette *.c
-
-vtest: $(NAME)
-	$(CC) main.c libftprintf.a -o test_printf
-	valgrind -s ./test_printf
-
 clean:
 	$(RM) *.o
 
 fclean: clean
 	$(RM) $(NAME)
 
-tclean: fclean
-	$(RM) test_printf
-
 re: fclean all
+
+.PHONY: all clean fclean re
